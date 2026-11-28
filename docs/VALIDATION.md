@@ -12,14 +12,16 @@ Checked on 28 November 2026 in the provided Windows workspace.
 - Chrome UI: Typed responder command produces a confirmation dialog; cancellation leaves the recorded status unchanged.
 - Chrome UI at a 390 x 844 viewport: responsive assistant and usable sidebar menu; viewport reset after testing.
 - PDF: 12 selectable-text slides generated and rendered, with overflow assertions. Market and pricing numbers are explicitly illustrative assumptions.
+- **Clean Linux Docker verification:** GitHub Actions run https://github.com/lakshmikam/awaaze/actions/runs/46150546254 passed dependency installation, production build, all 13 tests, `docker compose up --build -d --wait`, and HTTP checks for both `/api/health` and the Awaaze main screen. No secret keys or .env file were supplied.
+- **Public source:** code and the PDF deck were pushed to https://github.com/lakshmikam/awaaze.
 
 ## Not yet verified
 
-- **Docker Compose execution:** Docker is not installed or on PATH in this environment. The multi-stage Dockerfile and Compose configuration are supplied, with an Ubuntu GitHub Actions clean-build/start check. No local Docker pass is claimed.
+- **Windows Docker execution:** Docker is not installed or on PATH on the local machine. Clean Linux Compose startup passed in GitHub Actions as noted above; a Windows Docker run was not performed.
 - **Real microphone and speaker behavior:** browser speech recognition and synthesis are implemented, but actual spoken audio, background noise, permission denial, and vendor service outages require a person/browser microphone session. Text fallback was exercised. Automated API tests use transcripts, not audio.
 - **Offline browser behavior:** local draft saving and a connection indicator are implemented. A real network-disconnect/reconnect session still needs manual acceptance testing.
 - **External model success:** provider failure fallback is tested. No paid provider key was used to test successful model hints.
-- **Public GitHub and YouTube:** source and timed demo script are prepared. Public repository publication and the actual recording/upload must be verified separately.
+- **YouTube:** a timed demo script is prepared. The actual recording and upload have not been completed.
 
 ## Final manual acceptance
 

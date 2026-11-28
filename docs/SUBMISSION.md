@@ -4,8 +4,8 @@ User-supplied deadline: **30 November 2026, 11:59 pm**. Client timezone is Asia/
 
 ## Required
 
-- [ ] Public GitHub repository with source, lockfile, Dockerfile, docker-compose.yml, .env.example, README, tests, and materials.
-- [ ] Successful GitHub Actions run, including clean Compose startup.
+- [x] Public GitHub repository with source, lockfile, Dockerfile, docker-compose.yml, .env.example, README, tests, and materials: https://github.com/lakshmikam/awaaze.
+- [x] Successful GitHub Actions verification of the application source, including clean Compose startup: https://github.com/lakshmikam/awaaze/actions/runs/46150546254.
 - [ ] A friend clones the public repository, runs `docker compose up`, and opens http://localhost:3000 without keys or .env.
 - [ ] Public/unlisted YouTube demo no longer than three minutes, showing the actual product working.
 - [ ] Upload `output/pdf/awaaze-pitch.pdf`. Key claims are selectable text.
