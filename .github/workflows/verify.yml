@@ -1,0 +1,22 @@
+name: Verify Awaaze
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: npm ci
+      - run: npm run build
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: docker compose up --build -d --wait
+      - run: curl --fail http://localhost:3000/api/health && curl --fail http://localhost:3000/
+      - if: always()
+        run: docker compose logs && docker compose down -v

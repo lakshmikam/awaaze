@@ -1,0 +1,11 @@
+.git
+.venv
+.venv-app
+.npm-cache
+node_modules
+dist
+tmp
+output
+*.db
+.env
+__pycache__
